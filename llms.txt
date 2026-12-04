@@ -5,20 +5,20 @@
 Location: Lavrska Street, Kyiv, Ukraine (GPS 50.4352, 30.5586, approximate), about 7 minutes on foot to Kyiv Pechersk Lavra. Check-in from 15:00, check-out by 12:00, self check-in 24/7. Pets allowed (paid service). The site is available in Ukrainian and English.
 
 ## Pages (Ukrainian)
-- [Home](https://kruchi.netlify.app/uk/index.html): overview of the hotel, rooms, services and FAQ
-- [Rooms](https://kruchi.netlify.app/uk/rooms.html): Terrace 38 m2 from 4800 UAH, Glass 52 m2 from 6900 UAH, Fireplace 75 m2 from 9500 UAH per night
-- [Services](https://kruchi.netlify.app/uk/services.html): hot tub 1800 UAH, breakfast in the room 650 UAH, pet stay 900 UAH, transfer 1500 UAH
-- [Contacts](https://kruchi.netlify.app/uk/contacts.html): address, GPS coordinates, directions from the station and airport
-- [Booking](https://kruchi.netlify.app/uk/booking.html): direct booking form, free cancellation up to 3 days before arrival
-- [Privacy policy](https://kruchi.netlify.app/uk/privacy.html): what data the site collects and how to manage cookie consent
+- [Home](https://svetlanaievleva.github.io/Kruchi/uk/index.html): overview of the hotel, rooms, services and FAQ
+- [Rooms](https://svetlanaievleva.github.io/Kruchi/uk/rooms.html): Terrace 38 m2 from 4800 UAH, Glass 52 m2 from 6900 UAH, Fireplace 75 m2 from 9500 UAH per night
+- [Services](https://svetlanaievleva.github.io/Kruchi/uk/services.html): hot tub 1800 UAH, breakfast in the room 650 UAH, pet stay 900 UAH, transfer 1500 UAH
+- [Contacts](https://svetlanaievleva.github.io/Kruchi/uk/contacts.html): address, GPS coordinates, directions from the station and airport
+- [Booking](https://svetlanaievleva.github.io/Kruchi/uk/booking.html): direct booking form, free cancellation up to 3 days before arrival
+- [Privacy policy](https://svetlanaievleva.github.io/Kruchi/uk/privacy.html): what data the site collects and how to manage cookie consent
 
 ## Pages (English)
-- [Home](https://kruchi.netlify.app/en/index.html): overview of the hotel, rooms, services and FAQ
-- [Rooms](https://kruchi.netlify.app/en/rooms.html): room categories, sizes and prices
-- [Services](https://kruchi.netlify.app/en/services.html): paid extras that can be added to a stay
-- [Contacts](https://kruchi.netlify.app/en/contacts.html): address, GPS coordinates, directions
-- [Booking](https://kruchi.netlify.app/en/booking.html): direct booking form
-- [Privacy policy](https://kruchi.netlify.app/en/privacy.html): data collection and cookie consent
+- [Home](https://svetlanaievleva.github.io/Kruchi/en/index.html): overview of the hotel, rooms, services and FAQ
+- [Rooms](https://svetlanaievleva.github.io/Kruchi/en/rooms.html): room categories, sizes and prices
+- [Services](https://svetlanaievleva.github.io/Kruchi/en/services.html): paid extras that can be added to a stay
+- [Contacts](https://svetlanaievleva.github.io/Kruchi/en/contacts.html): address, GPS coordinates, directions
+- [Booking](https://svetlanaievleva.github.io/Kruchi/en/booking.html): direct booking form
+- [Privacy policy](https://svetlanaievleva.github.io/Kruchi/en/privacy.html): data collection and cookie consent
 
 ## Optional
-- [Sitemap](https://kruchi.netlify.app/sitemap.xml): all pages with language alternates
+- [Sitemap](https://svetlanaievleva.github.io/Kruchi/sitemap.xml): all pages with language alternates

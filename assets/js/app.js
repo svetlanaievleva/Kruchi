@@ -51,7 +51,7 @@ function nts(n){if(EN)return n+(n===1?' night':' nights');var m=n%10,c=n%100;ret
 var CAP={terrace:2,glass:2,fireplace:4},gs=$('#f-g'),GT=[].map.call(gs.options,function(o){return o.text}),lastMax=0;
 function caps(){var m=CAP[rm.value]||4;if(m===lastMax)return;lastMax=m;var cur=gs.selectedIndex;gs.innerHTML='';GT.slice(0,m).forEach(function(x){var o=document.createElement('option');o.text=x;gs.add(o)});gs.selectedIndex=Math.min(cur<0?1:cur,m-1)}
 function sum(){caps();var k=rm.value||'glass',a=$('#f-in').value,b=$('#f-out').value,n=a&&b?Math.round((new Date(b)-new Date(a))/864e5):0,rows=[],tot=0,nn=n>0?n:1,has=!!rm.value;
-$('#rimg').src=im(k,900);$('#rname').textContent=t(N[k]);$('#rspec').textContent=t(SPEC[k]);
+$('#rimg').src=im(k,900);$('#rname').textContent=has?t(N[k]):t(['Номер не обрано','Room not selected']);$('#rspec').textContent=has?t(SPEC[k]):t(['Оберіть номер у формі зліва','Choose a room in the form']);
 if(has){tot+=pr(k)*nn;rows.push([t(N[k])+' × '+nts(nn),fmt(pr(k)*nn)+' ₴'])}
 $$('[data-sv]').forEach(function(c){if(!c.checked)return;var key=c.dataset.sv,m=key==='breakfast'?nn:1,v=sp(key)*m;tot+=v;rows.push([t(SV[key])+(m>1?' × '+m:''),fmt(v)+' ₴'])});
 $('#sum').innerHTML=rows.map(function(r){return '<div class="sr"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');

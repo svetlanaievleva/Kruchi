@@ -386,5 +386,5 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100
 footer .ft a:not(.logo),footer .cr a{display:inline-block;padding:13px 0}
 
 .hp{position:absolute!important;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
-.demo{margin:28px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+.demo{margin:28px 0 0;font-size:13px;color:var(--muted-d);line-height:1.5}
 .bh .back{display:inline-block;padding:13px 6px 13px 0}
