@@ -1,0 +1,1 @@
+window.KRUCHI={"pin":"1234","prices":{"terrace":4800,"glass":6900,"fireplace":9500},"discount":{"terrace":0,"glass":0,"fireplace":0},"services":{"tub":1800,"breakfast":650,"pet":900,"transfer":1500},"contacts":{"phone":"+380440000000","phoneView":"+380 44 000 00 00","email":"hello@kruchi-hotel.com","telegram":"kruchi_hotel","instagram":"kruchi.hotel"}};
