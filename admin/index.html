@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Панель керування — KRUCHI</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=202612041715">
+<link rel="stylesheet" href="../assets/css/style.css?v=202612301600">
 <style>
 body{padding:40px 20px 80px}
 .adm{max-width:760px;margin:0 auto}
@@ -23,7 +23,7 @@ body{padding:40px 20px 80px}
 <body>
 <div class="adm" id="app"></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="../assets/js/data.js?v=202612041715"></script>
+<script src="../assets/js/data.js?v=202612301600"></script>
 <script>
 (function(){
 /* PIN нижче не є захистом: це лише щоб випадкова людина не відкрила форму.
@@ -32,8 +32,8 @@ var base=window.KRUCHI||{},app=document.getElementById('app');
 try{if(!sessionStorage.getItem('kadm')){var p=prompt('Введіть PIN для входу в панель керування');if(p!==(base.pin||'1234')){app.innerHTML='<p>Невірний PIN. Оновіть сторінку, щоб спробувати ще раз.</p>';return}sessionStorage.setItem('kadm','1')}}catch(e){}
 var W=JSON.parse(JSON.stringify(base));
 try{var d=localStorage.getItem('kruchi_draft');if(d)W=Object.assign(W,JSON.parse(d))}catch(e){}
-W.prices=W.prices||{};W.services=W.services||{};W.discount=W.discount||{};W.contacts=W.contacts||{};
-var R=[['terrace','Тераса'],['glass','Скло'],['fireplace','Камін']],S=[['tub','Гарячий чан (2 години)'],['breakfast','Сніданок у номер (за кожен ранок)'],['pet','Проживання з улюбленцем'],['transfer','Індивідуальний трансфер']];
+W.prices=W.prices||{};W.services=W.services||{};W.discount=W.discount||{};W.contacts=W.contacts||{};if(W.maxNights==null)W.maxNights=30;
+var R=[['terrace','Тераса'],['glass','Скло'],['fireplace','Камін']],S=[['tub','Гарячий чан (2 години)'],['breakfast','Сніданок у номер (за гостя за ранок)'],['pet','Проживання з улюбленцем'],['transfer','Індивідуальний трансфер']];
 var C=[['phone','Телефон для дзвінків (+380 і 9 цифр, без пробілів)','tel'],['phoneView','Телефон, як його бачать на сайті','text'],['email','Пошта','email'],['telegram','Telegram (нік без @)','text'],['instagram','Instagram (нік без @)','text']];
 function E(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function inp(f,v,t,ex){return '<input data-f="'+f+'" type="'+t+'" value="'+E(v)+'" '+(ex||'')+'>'}
@@ -44,6 +44,7 @@ app.innerHTML='<h1 style="font-size:36px">Панель керування</h1><p
 +R.map(function(r){return '<div class="row"><b>'+r[1]+'</b>'+inp('prices.'+r[0],W.prices[r[0]],'number',num+' data-n')+inp('discount.'+r[0],W.discount[r[0]]||0,'number',num+' max="90" data-n')+'</div>'}).join('')+'</div>'
 +'<div class="ac"><h3>Сервіси</h3><div class="row h"><span>Сервіс</span><span>Ціна, ₴</span><span></span></div>'
 +S.map(function(r){return '<div class="row"><b>'+r[1]+'</b>'+inp('services.'+r[0],W.services[r[0]],'number',num+' data-n')+'<span></span></div>'}).join('')+'</div>'
++'<div class="ac"><h3>Бронювання</h3><div class="row"><b>Найбільше ночей в одній заявці</b>'+inp('maxNights',W.maxNights,'number',' min="1" max="365" inputmode="numeric" data-n')+'<span></span></div></div>'
 +'<div class="ac"><h3>Контакти</h3>'+C.map(function(c){return '<div style="margin-bottom:12px"><label>'+c[1]+'</label>'+inp('contacts.'+c[0],W.contacts[c[0]],c[2])+'</div>'}).join('')+'</div>'
 +'<div class="acts"><button class="btn" data-a="pv">Переглянути зміни</button><button class="btn line" data-a="dl">Скачати data.js</button><button class="btn line" data-a="rs">Скинути чернетку</button></div>';
 }
@@ -54,6 +55,7 @@ function check(){
 var k;for(k in W.prices)if(!(W.prices[k]>=0)||W.prices[k]===''){toast('Перевірте ціни номерів');return false}
 for(k in W.services)if(!(W.services[k]>=0)||W.services[k]===''){toast('Перевірте ціни сервісів');return false}
 for(k in W.discount){var x=W.discount[k];if(!(x>=0&&x<=90)){toast('Знижка має бути від 0 до 90');return false}}
+if(!(W.maxNights>=1&&W.maxNights<=365)){toast('Кількість ночей: від 1 до 365');return false}
 if(!/^\+380\d{9}$/.test(W.contacts.phone||'')){toast('Телефон: +380 і 9 цифр, без пробілів');return false}
 if(!/^\S+@\S+\.\S+$/.test(W.contacts.email||'')){toast('Перевірте пошту');return false}
 return true}

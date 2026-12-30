@@ -7,9 +7,9 @@ Location: Lavrska Street, Kyiv, Ukraine (GPS 50.4352, 30.5586, approximate), abo
 ## Pages (Ukrainian)
 - [Home](https://svetlanaievleva.github.io/Kruchi/uk/index.html): overview of the hotel, rooms, services and FAQ
 - [Rooms](https://svetlanaievleva.github.io/Kruchi/uk/rooms.html): Terrace 38 m2 from 4800 UAH, Glass 52 m2 from 6900 UAH, Fireplace 75 m2 from 9500 UAH per night
-- [Services](https://svetlanaievleva.github.io/Kruchi/uk/services.html): hot tub 1800 UAH, breakfast in the room 650 UAH, pet stay 900 UAH, transfer 1500 UAH
+- [Services](https://svetlanaievleva.github.io/Kruchi/uk/services.html): hot tub 1800 UAH per session, breakfast in the room 650 UAH per guest per morning, pet 900 UAH per stay, transfer 1500 UAH one way
 - [Contacts](https://svetlanaievleva.github.io/Kruchi/uk/contacts.html): address, GPS coordinates, directions from the station and airport
-- [Booking](https://svetlanaievleva.github.io/Kruchi/uk/booking.html): direct booking form, free cancellation up to 3 days before arrival
+- [Booking](https://svetlanaievleva.github.io/Kruchi/uk/booking.html): direct booking form, up to 30 nights per booking, free cancellation up to 3 days before arrival
 - [Privacy policy](https://svetlanaievleva.github.io/Kruchi/uk/privacy.html): what data the site collects and how to manage cookie consent
 
 ## Pages (English)
