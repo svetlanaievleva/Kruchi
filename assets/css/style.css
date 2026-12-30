@@ -388,3 +388,7 @@ footer .ft a:not(.logo),footer .cr a{display:inline-block;padding:13px 0}
 .hp{position:absolute!important;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 .demo{margin:28px 0 0;font-size:13px;color:var(--muted-d);line-height:1.5}
 .bh .back{display:inline-block;padding:13px 6px 13px 0}
+#quick .qerr{grid-column:1/-1;flex-basis:100%;margin:0;color:var(--btnh);font-size:14px}#quick .qerr[hidden]{display:none}
+.sv b+small{display:block;color:var(--muted-d);font-size:14px;margin-top:2px}
+.pk .pt small{display:block;margin-top:4px}
+.sov .hintbox.over,.sov .hintbox.over span{color:#fff!important}.bfoot .hintbox.over,.bfoot .hintbox.over span{color:var(--btnh)!important}
