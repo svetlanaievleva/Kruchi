@@ -680,3 +680,53 @@ content:
     options:
       min: 1
       max: 365
+- name: connections
+  label: Підключення (не змінювати без потреби)
+  type: file
+  path: _data/connections.yml
+  format: yaml
+  fields:
+  - name: site_address
+    label: Адреса сайту
+    type: string
+    required: true
+    description: 'Без index.html і без риски в кінці. Приклад: https://nik.github.io/Kruchi'
+    pattern:
+      regex: ^https://[A-Za-z0-9./_-]*[A-Za-z0-9]$
+      message: Починається з https://, без риски в кінці
+  - name: requests_url
+    label: Посилання скрипта для заявок
+    type: string
+    description: 'З Google Apps Script, закінчується на /exec. Помилка тут зупинить заявки.'
+    pattern:
+      regex: ^(https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec)?$
+      message: Посилання має починатися з https://script.google.com і закінчуватися на /exec
+  - name: busy_url
+    label: Посилання скрипта для зайнятих дат
+    type: string
+    description: Якщо скрипт один, вставте те саме посилання, що й вище.
+    pattern:
+      regex: ^(https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec)?$
+      message: Посилання має починатися з https://script.google.com і закінчуватися на /exec
+  - name: ga_id
+    label: Код Google Analytics
+    type: string
+    description: 'Починається з G-. Порожньо: статистика не збирається.'
+    pattern:
+      regex: ^(G-[A-Z0-9]+)?$
+      message: 'Приклад: G-ABC1234567'
+  - name: pixel_id
+    label: Номер пікселя Meta
+    type: string
+    description: 'Лише цифри. Порожньо: піксель вимкнено.'
+    pattern:
+      regex: ^[0-9]*$
+      message: Лише цифри
+  - name: demo
+    label: Показувати написи «демо-проєкт»
+    type: boolean
+    description: Вимкніть, коли готель, фото й контакти справжні.
+  - name: allow_google
+    label: Показувати сайт у Google
+    type: boolean
+    description: Увімкніть, коли сайт готовий для справжніх гостей.

@@ -4,25 +4,25 @@ lang: en
 {%- include calc.html -%}
 # KRUCHI Boutique Hotel
 
-> Boutique hotel on a slope above the Dnipro in Kyiv (Lavrska Street): {{ total }} rooms in 3 categories, direct booking without commission. This is a fictional demo project: all prices, terms and contacts are illustrative.
+> Boutique hotel on a slope above the Dnipro in Kyiv (Lavrska Street): {{ total }} rooms in 3 categories, direct booking without commission.{% if site.data.connections.demo %} This is a fictional demo project: all prices, terms and contacts are illustrative.{% endif %}
 
 Location: Lavrska Street, Kyiv, Ukraine (GPS {{ C.coords }}, approximate), about 7 minutes on foot to Kyiv Pechersk Lavra. Check-in from 15:00, check-out by 12:00, self check-in 24/7. Pets allowed (paid service). The site is available in Ukrainian and English.
 
 ## Pages (Ukrainian)
-- [Home]({{ site.url }}{{ site.baseurl }}/uk/index.html): overview of the hotel, rooms, services and FAQ
-- [Rooms]({{ site.url }}{{ site.baseurl }}/uk/rooms.html): Terrace {{ R.terrace.area }} m2 from {{ p_terrace }} UAH, Glass {{ R.glass.area }} m2 from {{ p_glass }} UAH, Fireplace {{ R.fireplace.area }} m2 from {{ p_fireplace }} UAH per night
-- [Services]({{ site.url }}{{ site.baseurl }}/uk/services.html): hot tub {{ S.tub.price }} UAH per session, breakfast in the room {{ S.breakfast.price }} UAH per guest per morning, pet {{ S.pet.price }} UAH per stay, transfer {{ S.transfer.price }} UAH one way
-- [Contacts]({{ site.url }}{{ site.baseurl }}/uk/contacts.html): address, GPS coordinates, directions from the station and airport
-- [Booking]({{ site.url }}{{ site.baseurl }}/uk/booking.html): direct booking form, up to {{ site.data.booking.max_nights }} nights per booking, free cancellation up to 3 days before arrival
-- [Privacy policy]({{ site.url }}{{ site.baseurl }}/uk/privacy.html): what data the site collects and how to manage cookie consent
+- [Home]({{ site.data.connections.site_address }}/uk/index.html): overview of the hotel, rooms, services and FAQ
+- [Rooms]({{ site.data.connections.site_address }}/uk/rooms.html): Terrace {{ R.terrace.area }} m2 from {{ p_terrace }} UAH, Glass {{ R.glass.area }} m2 from {{ p_glass }} UAH, Fireplace {{ R.fireplace.area }} m2 from {{ p_fireplace }} UAH per night
+- [Services]({{ site.data.connections.site_address }}/uk/services.html): hot tub {{ S.tub.price }} UAH per session, breakfast in the room {{ S.breakfast.price }} UAH per guest per morning, pet {{ S.pet.price }} UAH per stay, transfer {{ S.transfer.price }} UAH one way
+- [Contacts]({{ site.data.connections.site_address }}/uk/contacts.html): address, GPS coordinates, directions from the station and airport
+- [Booking]({{ site.data.connections.site_address }}/uk/booking.html): direct booking form, up to {{ site.data.booking.max_nights }} nights per booking, free cancellation up to 3 days before arrival
+- [Privacy policy]({{ site.data.connections.site_address }}/uk/privacy.html): what data the site collects and how to manage cookie consent
 
 ## Pages (English)
-- [Home]({{ site.url }}{{ site.baseurl }}/en/index.html): overview of the hotel, rooms, services and FAQ
-- [Rooms]({{ site.url }}{{ site.baseurl }}/en/rooms.html): room categories, sizes and prices
-- [Services]({{ site.url }}{{ site.baseurl }}/en/services.html): paid extras that can be added to a stay
-- [Contacts]({{ site.url }}{{ site.baseurl }}/en/contacts.html): address, GPS coordinates, directions
-- [Booking]({{ site.url }}{{ site.baseurl }}/en/booking.html): direct booking form
-- [Privacy policy]({{ site.url }}{{ site.baseurl }}/en/privacy.html): data collection and cookie consent
+- [Home]({{ site.data.connections.site_address }}/en/index.html): overview of the hotel, rooms, services and FAQ
+- [Rooms]({{ site.data.connections.site_address }}/en/rooms.html): room categories, sizes and prices
+- [Services]({{ site.data.connections.site_address }}/en/services.html): paid extras that can be added to a stay
+- [Contacts]({{ site.data.connections.site_address }}/en/contacts.html): address, GPS coordinates, directions
+- [Booking]({{ site.data.connections.site_address }}/en/booking.html): direct booking form
+- [Privacy policy]({{ site.data.connections.site_address }}/en/privacy.html): data collection and cookie consent
 
 ## Optional
-- [Sitemap]({{ site.url }}{{ site.baseurl }}/sitemap.xml): all pages with language alternates
+- [Sitemap]({{ site.data.connections.site_address }}/sitemap.xml): all pages with language alternates
