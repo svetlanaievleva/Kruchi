@@ -1,18 +1,24 @@
+{%- assign GA = site.data.connections.ga_id | default: '' -%}{%- assign PX = site.data.connections.pixel_id | default: '' -%}{%- if GA != '' or PX != '' -%}
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 var kc='';try{kc=localStorage.getItem('kconsent')||''}catch(e){}
 gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+{%- if GA != '' %}
 /* Google Analytics завантажується лише після згоди */
+window.kGAid='{{ GA }}';
 window.kGA=function(){
-window['ga-disable-G-6S5Y33PR3W']=false;
+window['ga-disable-'+kGAid]=false;
 gtag('consent','update',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});
 if(window.kGAon)return;window.kGAon=true;
-gtag('js',new Date());gtag('config','G-6S5Y33PR3W');
-var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-6S5Y33PR3W';document.head.appendChild(g);
+gtag('js',new Date());gtag('config',kGAid);
+var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+kGAid;document.head.appendChild(g);
 };
+{%- endif %}{% if PX != '' %}
 window.kPixel=function(){
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','4509690405945184');fbq('track','PageView');
+fbq('init','{{ PX }}');fbq('track','PageView');
 };
-if(kc==='granted'){kGA();kPixel()}
+{%- endif %}
+if(kc==='granted'){if(window.kGA)kGA();if(window.kPixel)kPixel()}
 </script>
+{%- endif -%}

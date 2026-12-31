@@ -4,4 +4,4 @@ lang: en
 User-agent: *
 Allow: /
 
-Sitemap: {{ site.url }}{{ site.baseurl }}/sitemap.xml
+Sitemap: {{ site.data.connections.site_address }}/sitemap.xml
