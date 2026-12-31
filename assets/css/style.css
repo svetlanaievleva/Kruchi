@@ -392,3 +392,4 @@ footer .ft a:not(.logo),footer .cr a{display:inline-block;padding:13px 0}
 .sv b+small{display:block;color:var(--muted-d);font-size:14px;margin-top:2px}
 .pk .pt small{display:block;margin-top:4px}
 .sov .hintbox.over,.sov .hintbox.over span{color:#fff!important}.bfoot .hintbox.over,.bfoot .hintbox.over span{color:var(--btnh)!important}
+.avail{margin:0;font-size:14px;line-height:1.5;color:#3F6B4A}.avail.no{color:var(--btnh);font-weight:600}.avail[hidden]{display:none}
