@@ -4,3 +4,4 @@ future: true
 collections:
   news:
     output: false
+exclude: [dlya-tablytsi]

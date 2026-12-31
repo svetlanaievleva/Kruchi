@@ -1,0 +1,115 @@
+/* Скрипт сайту: приймає заявки, пише в Telegram, показує сайту зайняті дати.
+   Працює лише в Таблиці, з якої його відкрили (Розширення → Apps Script). */
+
+/* Вставте ключ бота з BotFather між лапками. Без Telegram залиште порожнім. */
+var BOT_KEY = '';
+
+var COLS = ['Дата', 'Форма', 'Мова', 'Номер', 'Гості', 'Заїзд', 'Виїзд', 'Ночей', 'Сервіси', 'Сума', 'Клієнт', 'Телефон', 'Коментар', 'Сторінка', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'Статус'];
+var ROOMS = { 'тераса': 'terrace', 'скло': 'glass', 'камін': 'fireplace' };
+var REQ_TAB = 'Заявки', BUSY_TAB = 'Зайняті дати';
+
+/* 1. Запустіть цю функцію один раз: вона готує Таблицю. Повторний запуск нічого не зіпсує. */
+function setup() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  props_().setProperty('TABLE', ss.getId());
+  ss.setSpreadsheetTimeZone('Europe/Kiev');
+  if (!ss.getSheetByName(REQ_TAB)) {
+    var r = ss.insertSheet(REQ_TAB, 0);
+    r.getRange(1, 1, 1, COLS.length).setValues([COLS]).setFontWeight('bold');
+    r.setFrozenRows(1);
+    r.getRange(2, COLS.length, r.getMaxRows() - 1, 1).setDataValidation(list_(['Нова', 'Підтверджено', 'Скасовано']));
+  }
+  if (!ss.getSheetByName(BUSY_TAB)) {
+    var b = ss.insertSheet(BUSY_TAB, 1), n = b.getMaxRows() - 1;
+    b.getRange(1, 1, 1, 5).setValues([['Номер', 'Заїзд', 'Виїзд', 'Скільки номерів', 'Примітка']]).setFontWeight('bold');
+    b.setFrozenRows(1);
+    b.getRange(2, 1, n, 1).setDataValidation(list_(['Тераса', 'Скло', 'Камін']));
+    b.getRange(2, 2, n, 2).setNumberFormat('dd.mm.yyyy')
+      .setDataValidation(SpreadsheetApp.newDataValidation().requireDate().setAllowInvalid(false).build());
+  }
+}
+
+/* 2. Напишіть своєму боту будь-яке слово і запустіть цю функцію. */
+function connectTelegram() {
+  if (!BOT_KEY) throw new Error('Спочатку вставте ключ бота в рядок BOT_KEY');
+  var res = JSON.parse(UrlFetchApp.fetch('https://api.telegram.org/bot' + BOT_KEY + '/getUpdates', { muteHttpExceptions: true }).getContentText());
+  if (!res.ok) throw new Error('Telegram не прийняв ключ бота. Перевірте, чи скопійовано його повністю');
+  var chat = null;
+  res.result.forEach(function (u) { var m = u.message || u.my_chat_member; if (m && m.chat) chat = m.chat; });
+  if (!chat) throw new Error('Бот ще не отримав повідомлень. Напишіть йому будь-яке слово й запустіть ще раз');
+  props_().setProperty('CHAT', String(chat.id));
+  if (!tell_('Готово! Сюди приходитимуть заявки із сайту.')) throw new Error('Не вдалося надіслати повідомлення в Telegram');
+}
+
+/* Сюди сайт надсилає заявки. */
+function doPost(e) {
+  var d, lock = LockService.getScriptLock();
+  try { d = JSON.parse(e.postData.contents); } catch (x) { return json_({ ok: false }); }
+  if (!d || ['Бронювання', 'Швидка перевірка'].indexOf(d['Форма']) < 0) return json_({ ok: false });
+  d['Статус'] = d['Форма'] === 'Бронювання' ? 'Нова' : '';
+  lock.waitLock(20000);
+  try {
+    var sh = table_().getSheetByName(REQ_TAB), h = heads_(sh);
+    sh.getRange(sh.getLastRow() + 1, 1, 1, h.length).setValues([h.map(function (k) { return safe_(d[k]); })]);
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  if (d['Форма'] === 'Бронювання') {
+    tell_('Нова заявка із сайту\n' + ['Клієнт', 'Телефон', 'Номер', 'Гості', 'Заїзд', 'Виїзд', 'Ночей', 'Сервіси', 'Сума', 'Коментар']
+      .filter(function (k) { return d[k] !== undefined && d[k] !== null && d[k] !== ''; })
+      .map(function (k) { return k + ': ' + String(d[k]).slice(0, 500); }).join('\n'));
+  }
+  return json_({ ok: true });
+}
+
+/* Звідси сайт дізнається зайняті дати. Імен і телефонів тут немає. */
+function doGet() {
+  try { return json_({ ok: true, busy: busy_() }); } catch (e) { return json_({ ok: false }); }
+}
+
+function busy_() {
+  var ss = table_(), tz = ss.getSpreadsheetTimeZone(), today = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
+  var res = { terrace: {}, glass: {}, fireplace: {} };
+  function add(room, from, to, count) {
+    var k = ROOMS[String(room).trim().toLowerCase()], a = iso_(from, tz), b = iso_(to, tz);
+    if (!k || !a || !b || b <= a) return;
+    for (var d = a, i = 0; d < b && i < 400; d = next_(d), i++) if (d >= today) res[k][d] = (res[k][d] || 0) + count;
+  }
+  var sh = ss.getSheetByName(REQ_TAB), h = heads_(sh);
+  rows_(sh).forEach(function (r) {
+    if (String(r[h.indexOf('Статус')]).trim() === 'Підтверджено') add(r[h.indexOf('Номер')], r[h.indexOf('Заїзд')], r[h.indexOf('Виїзд')], 1);
+  });
+  rows_(ss.getSheetByName(BUSY_TAB)).forEach(function (r) { add(r[0], r[1], r[2], Math.max(1, Math.floor(Number(r[3])) || 1)); });
+  return res;
+}
+
+function tell_(text) {
+  var chat = props_().getProperty('CHAT');
+  if (!BOT_KEY || !chat) return false;
+  try {
+    return UrlFetchApp.fetch('https://api.telegram.org/bot' + BOT_KEY + '/sendMessage', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      payload: JSON.stringify({ chat_id: chat, text: text })
+    }).getResponseCode() === 200;
+  } catch (e) { return false; }
+}
+function props_() { return PropertiesService.getScriptProperties(); }
+function table_() { return SpreadsheetApp.openById(props_().getProperty('TABLE')); }
+function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+/* Телефон лишається текстом, а чужа формула не виконається. */
+function safe_(v) {
+  if (v === undefined || v === null) return '';
+  if (typeof v === 'number') return v;
+  v = String(v).slice(0, 1000);
+  return /^[=+\-@]/.test(v) ? "'" + v : v;
+}
+function heads_(s) { return s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0].map(function (x) { return String(x).trim(); }); }
+function rows_(s) { var n = s.getLastRow(); return n > 1 ? s.getRange(2, 1, n - 1, s.getLastColumn()).getValues() : []; }
+function list_(a) { return SpreadsheetApp.newDataValidation().requireValueInList(a, true).setAllowInvalid(false).build(); }
+function iso_(v, tz) {
+  if (Object.prototype.toString.call(v) === '[object Date]') return Utilities.formatDate(v, tz, 'yyyy-MM-dd');
+  var s = String(v).trim(), m = s.match(/^(\d{4})-(\d\d)-(\d\d)$/);
+  if (m) return s;
+  m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  return m ? m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : '';
+}
+function next_(d) { var x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().slice(0, 10); }
