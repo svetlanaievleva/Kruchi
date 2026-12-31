@@ -1,0 +1,3 @@
+{%- comment -%} Адреса фото: для готових фото бере стиснуту версію потрібного розміру, для завантажених через панель сам файл {%- endcomment -%}
+{%- assign ib = include.file | split: '/' | last | remove: '.webp' -%}{%- assign iv = site.data.photo_sizes[ib] -%}
+{%- if iv -%}{%- assign iw = iv.sizes | last -%}{%- for x in iv.sizes -%}{%- if x >= include.w -%}{%- assign iw = x -%}{%- break -%}{%- endif -%}{%- endfor -%}../assets/img/{{ ib }}-{{ iw }}.webp{%- else -%}..{{ include.file }}{%- endif -%}

@@ -1,0 +1,16 @@
+{%- comment -%} Спільні розрахунки: ціни зі знижкою, кількість номерів, новини цією мовою {%- endcomment -%}
+{%- assign L = page.lang -%}
+{%- assign R = site.data.rooms -%}{%- assign S = site.data.services -%}{%- assign H = site.data.home -%}{%- assign C = site.data.contacts -%}
+{%- assign d = R.terrace.discount | default: 0 -%}{%- assign k = 100 | minus: d -%}{%- assign p_terrace = R.terrace.price | times: k | divided_by: 100.0 | round -%}
+{%- assign d = R.glass.discount | default: 0 -%}{%- assign k = 100 | minus: d -%}{%- assign p_glass = R.glass.price | times: k | divided_by: 100.0 | round -%}
+{%- assign d = R.fireplace.discount | default: 0 -%}{%- assign k = 100 | minus: d -%}{%- assign p_fireplace = R.fireplace.price | times: k | divided_by: 100.0 | round -%}
+{%- assign pmin = p_terrace | at_most: p_glass | at_most: p_fireplace -%}
+{%- assign pmax = p_terrace | at_least: p_glass | at_least: p_fireplace -%}
+{%- assign smin = S.tub.price | at_most: S.breakfast.price | at_most: S.pet.price | at_most: S.transfer.price -%}
+{%- assign total = R.terrace.units | plus: R.glass.units | plus: R.fireplace.units -%}
+{%- assign b4 = S.breakfast.price | times: 4 -%}{%- assign b2 = S.breakfast.price | times: 2 -%}{%- assign b8 = S.breakfast.price | times: 8 -%}
+{%- assign pk_glass = p_glass | times: 2 | plus: S.tub.price | plus: b4 -%}
+{%- assign pk_terrace = p_terrace | times: 2 | plus: b2 -%}
+{%- assign pk_fireplace = p_fireplace | times: 2 | plus: S.tub.price | plus: b8 -%}
+{%- if L == 'en' -%}{%- assign address = C.address_en -%}{%- assign news = site.news | where_exp: "n", "n.title_en.size > 0" | sort: "date" | reverse -%}{%- else -%}{%- assign address = C.address_uk -%}{%- assign news = site.news | where_exp: "n", "n.title_uk.size > 0" | sort: "date" | reverse -%}{%- endif -%}
+{%- assign coords = C.coords | remove: ' ' -%}

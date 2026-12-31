@@ -1,0 +1,50 @@
+room-terrace:
+  sizes:
+  - 480
+  - 800
+  - 1200
+  pos: 50% 55%
+room-glass:
+  sizes:
+  - 480
+  - 800
+  - 1200
+  pos: 50% 62%
+room-fireplace:
+  sizes:
+  - 480
+  - 800
+  - 1200
+  pos: 50% 55%
+hotel-aerial:
+  sizes:
+  - 480
+  - 800
+  - 1200
+  - 1600
+hotel-day:
+  sizes:
+  - 480
+  - 800
+hottub-dawn:
+  sizes:
+  - 480
+  - 800
+  - 1200
+  - 1600
+breakfast-room:
+  sizes:
+  - 480
+  - 800
+  - 1200
+breakfast-table:
+  sizes:
+  - 480
+  - 800
+  - 1200
+dnipro-sunset:
+  sizes:
+  - 480
+  - 800
+  - 1200
+  pos: 50% 55%

@@ -1,0 +1,1 @@
+{%- assign fn = include.n | round -%}{%- assign ft = fn | divided_by: 1000 -%}{%- assign fr = fn | modulo: 1000 -%}{%- if ft > 0 -%}{%- assign fr = fr | prepend: '000' | slice: -3, 3 -%}{{ ft }}{% if page.lang == 'en' %},{% else %} {% endif %}{{ fr }}{%- else -%}{{ fn }}{%- endif -%}

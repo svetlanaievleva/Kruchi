@@ -1,0 +1,30 @@
+tub:
+  price: 1800
+  short_uk: Приватний чан під відкритим небом, 2 години.
+  short_en: Private open-air hot tub, 2 hours.
+  desc_uk: 'Дров''яний чан під відкритим небом: вода 38 градусів, а над головою зимове небо над Дніпром. Дві години тиші, халати й трав''яний чай уже чекають.'
+  desc_en: 'A wood-fired tub under the open sky: water at 38 degrees and a winter sky above the Dnipro. Two hours of quiet, with robes and herbal tea waiting for you.'
+  photo: /assets/photos/hottub-dawn.webp
+  alt_uk: Дерев'яний чан із парою на терасі, на світанку видно Дніпро й Лавру
+  alt_en: A wooden hot tub with steam on a terrace, with a dawn view of the Dnipro and the Lavra
+breakfast:
+  price: 650
+  short_uk: Страви від шефа щоранку у вибраний вами час.
+  short_en: Chef's dishes every morning, at the time you choose.
+  desc_uk: 'Шеф готує, поки ви ще спите: тепла випічка, яйця від місцевих фермерів, сезонні фрукти й кава зі станції у вашому номері. Подаємо о ту годину, яку ви оберете.'
+  desc_en: 'The chef cooks while you are still asleep: warm pastries, eggs from local farms, seasonal fruit and coffee from the station in your room. Served at the hour you choose.'
+  photo: /assets/photos/breakfast-room.webp
+  alt_uk: 'Сніданок у номері: круасан, кава й сік на столі біля вікна з видом на Лавру'
+  alt_en: 'Breakfast in the room: a croissant, coffee and juice by a window with a view of the Lavra'
+pet:
+  price: 900
+  short_uk: Проживання з домашньою твариною.
+  short_en: Stay with a pet.
+  desc_uk: Домашні улюбленці завжди бажані. Підготуємо лежак, миску й пакети для прогулянок.
+  desc_en: Pets are always welcome. We prepare a bed, a bowl and waste bags for walks.
+transfer:
+  price: 1500
+  short_uk: Індивідуальна поїздка до готелю чи назад.
+  short_en: A private ride to or from the hotel.
+  desc_uk: Авто зустріне вас у Борисполі, на вокзалі чи в центрі й привезе до дверей готелю. Так само назад.
+  desc_en: A car meets you at Boryspil, the station or the centre and brings you to the hotel door, and back again.

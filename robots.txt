@@ -1,5 +1,7 @@
+---
+lang: en
+---
 User-agent: *
 Allow: /
-Disallow: /admin/
 
-Sitemap: https://svetlanaievleva.github.io/Kruchi/sitemap.xml
+Sitemap: {{ site.url }}{{ site.baseurl }}/sitemap.xml
