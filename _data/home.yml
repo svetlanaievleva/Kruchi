@@ -1,0 +1,28 @@
+hero_title_uk: Тиша на схилі
+hero_title_en: Quiet on a slope
+hero_accent_uk: над Дніпром
+hero_accent_en: above the Dnipro
+hero_text_uk: Прокиньтеся над Дніпром, поки місто ще спить. Дев'ять номерів із панорамою, чан під відкритим небом і сніданок, який приносять до дверей.
+hero_text_en: Wake up above the Dnipro while the city is still asleep. Nine rooms with a panorama, a hot tub under the open sky and breakfast brought to your door.
+hero:
+  photo: /assets/photos/hotel-aerial.webp
+  alt_uk: Бутік-готель KRUCHI на схилі над Дніпром на заході сонця, вдалині Лавра
+  alt_en: KRUCHI boutique hotel on a slope above the Dnipro at sunset, with the Lavra in the distance
+about_title_uk: Дев'ять номерів і жодного зайвого звуку
+about_title_en: Nine rooms and not a single stray sound
+about_text1_uk: 'KRUCHI стоїть на схилі, звідки Дніпро видно від ранку до темряви. Тут немає черг на ресепшені й гучних холів: ви заселяєтесь самі, а персонал з''являється, коли ви його кличете.'
+about_text1_en: 'KRUCHI sits on a slope with a view of the Dnipro from morning until dark. There are no reception queues or noisy lobbies: you check in on your own, and staff appear when you call.'
+about_text2_uk: 'Бетон, темне дерево й велике скло залишають увагу для головного: річки, неба й тиші.'
+about_text2_en: 'Concrete, dark wood and large glass leave your attention for what matters: the river, the sky and the quiet.'
+about:
+  photo: /assets/photos/hotel-day.webp
+  alt_uk: Тераси готелю KRUCHI серед зелені схилу над Дніпром
+  alt_en: KRUCHI terraces among the greenery of the slope above the Dnipro
+gallery_food:
+  photo: /assets/photos/breakfast-table.webp
+  alt_uk: 'Сніданок на дерев''яному столі: яєчня, авокадо, круасани й ягоди, вдалині Лавра'
+  alt_en: 'Breakfast on a wooden table: eggs, avocado, croissants and berries, with the Lavra beyond'
+gallery_city:
+  photo: /assets/photos/dnipro-sunset.webp
+  alt_uk: Дніпро й Поділ із висоти на заході сонця
+  alt_en: The Dnipro and Podil from above at sunset

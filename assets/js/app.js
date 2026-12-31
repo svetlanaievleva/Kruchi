@@ -1,14 +1,8 @@
 (function(){
 var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)},L=document.documentElement.lang;
 var yr=$('#yr');if(yr)yr.textContent=new Date().getFullYear();
-var D=window.KRUCHI||{},pv=false;
-try{if(sessionStorage.getItem('kpv')){var dr=JSON.parse(localStorage.getItem('kruchi_draft')||'null');if(dr){D=dr;pv=true}}}catch(e){}
+var D=window.KRUCHI||{};
 function fmt(v){return Number(v).toLocaleString(L==='en'?'en-US':'uk-UA')}
-var all=Object.assign({},D.prices,D.services),dc=D.discount||{};
-$$('[data-p]').forEach(function(e){var k=e.dataset.p,v=all[k];if(v==null)return;var x=+dc[k]||0;if(x>0&&D.prices&&D.prices[k]!=null){e.insertAdjacentHTML('beforebegin','<s class="old">'+fmt(v)+'</s> ');v=Math.round(v*(100-x)/100)}e.textContent=fmt(v)});
-var ct=D.contacts||{};
-$$('[data-c]').forEach(function(e){var k=e.dataset.c,v=ct[k];if(!v)return;if(k==='phone'){e.href='tel:'+v;e.textContent=ct.phoneView||v}else if(k==='email'){e.href='mailto:'+v;e.textContent=v}else if(k==='telegram'){e.href='https://t.me/'+v;e.target='_blank';e.rel='noopener noreferrer';e.textContent='Telegram: @'+v}else if(k==='instagram'){e.href='https://instagram.com/'+v;e.target='_blank';e.rel='noopener noreferrer';e.textContent='Instagram: @'+v}});
-if(pv){var pb=document.createElement('div');pb.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99;background:#A85A3B;color:#fff;font:500 14px Inter,sans-serif;padding:8px 16px;text-align:center';pb.innerHTML='Перегляд змін, ще не опубліковано · <a href="#" id="pvx" style="text-decoration:underline">вийти</a> · <a href="../admin/index.html" style="text-decoration:underline">до панелі</a>';document.body.appendChild(pb);document.getElementById('pvx').addEventListener('click',function(e){e.preventDefault();sessionStorage.removeItem('kpv');location.reload()})}
 var hdr=$('#hdr'),nav=$('#nav'),bg=$('#burger');
 function sc(){hdr.classList.toggle('on',window.scrollY>80)}
 window.addEventListener('scroll',sc,{passive:true});sc();
@@ -31,9 +25,9 @@ if(a&&nights(a,b)>MAXN)return t(['Онлайн можна забронювати
 function lim(i,o){var a=i.value;if(a&&a>=today){o.min=addD(a,1);o.max=addD(a,MAXN)}else{o.min=addD(today,1);o.removeAttribute('max')}}
 [['#q-in','#q-out'],['#f-in','#f-out']].forEach(function(p){var i=$(p[0]),o=$(p[1]);if(i&&o){i.addEventListener('change',function(){lim(i,o)});lim(i,o)}});
 var EN=L==='en',N={terrace:['Тераса','Terrace'],glass:['Скло','Glass'],fireplace:['Камін','Fireplace']},
-IMG={terrace:'room-terrace',glass:'room-glass',fireplace:'room-fireplace'},
-SPEC={terrace:['38 м² · до 2 гостей','38 m² · up to 2 guests'],glass:['52 м² · до 2 гостей','52 m² · up to 2 guests'],fireplace:['75 м² · до 4 гостей','75 m² · up to 4 guests']},
+SPEC={},
 SV={tub:['Гарячий чан','Hot tub'],breakfast:['Сніданок у номер','Breakfast in your room'],pet:['З улюбленцем','With a pet'],transfer:['Трансфер','Transfer']};
+Object.keys(N).forEach(function(k){var a=(D.area||{})[k],g=k==='fireplace'?4:2;SPEC[k]=[a+' м² · до '+g+' гостей',a+' m² · up to '+g+' guests']});
 function t(a){return a[EN?1:0]}
 function nts(n,gen){if(EN)return n+(n===1?' night':' nights');var m=n%10,c=n%100;if(gen)return n+' '+(m===1&&c!==11?'ночі':'ночей');return n+' '+(m===1&&c!==11?'ніч':(m>=2&&m<=4&&(c<12||c>14))?'ночі':'ночей')}
 function gst(n){return n+' '+(EN?(n===1?'guest':'guests'):(n===1?'гість':n<5?'гості':'гостей'))}
@@ -57,10 +51,9 @@ function utm(){var o={};try{var p=new URLSearchParams(location.search),has=UK_.s
 utm();
 function kev(n,p){try{if(window.kGAon)gtag('event',n,p||{})}catch(e){}}
 function ksend(d){try{var u=utm(),n=new Date(),z=function(x){return x<10?'0'+x:x};d['Дата']=n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate())+' '+z(n.getHours())+':'+z(n.getMinutes())+':'+z(n.getSeconds());d['Мова']=L;d['Сторінка']=location.href.split('#')[0].split('?')[0];UK_.forEach(function(k){d[k]=u[k]});fetch(HOOK,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify(d)}).catch(function(){})}catch(e){}}
-function im(k,w){return '../assets/img/'+IMG[k]+'-'+(w>800?1200:w>480?800:480)+'.webp'}
+function im(k,w){return ((D.photos||{})[k]||{})[w>800?1200:w>480?800:480]||''}
 function pr(k){var v=Number((D.prices||{})[k]||0),x=+(D.discount||{})[k]||0;return Math.round(v*(100-x)/100)}
 function sp(k){return Number((D.services||{})[k]||0)}
-$$('[data-pkg]').forEach(function(e){var p=e.dataset.pkg.split('|');e.textContent=fmt(total(p[0],2,+p[2]||2,p[1]?p[1].split(','):[]))});
 var qk=$('#quick');if(qk)loadBusy(8000,function(){});if(qk)qk.addEventListener('submit',function(e){e.preventDefault();if($('#q-hp')&&$('#q-hp').value){location.href='booking.html';return}var a=$('#q-in').value,b=$('#q-out').value,er=a||b?(inErr(a)||outErr(a,b)):'',qe=$('#q-err');if(qe){qe.textContent=er;qe.hidden=!er}if(!er&&okD(a,b)&&!freeR(a,b,$('#q-g').selectedIndex+1).length){er=noneT();if(qe){qe.textContent=er;qe.hidden=false}}if(er){(inErr(a)?$('#q-in'):$('#q-out')).focus();return}var u=new URLSearchParams();if($('#q-in').value)u.set('in',$('#q-in').value);if($('#q-out').value)u.set('out',$('#q-out').value);u.set('g',$('#q-g').selectedIndex);if($('#q-in').value||$('#q-out').value)kev('quick_check',{guests:$('#q-g').selectedIndex+1});ksend({'Форма':'Швидка перевірка','Гості':$('#q-g').selectedIndex+1,'Заїзд':$('#q-in').value,'Виїзд':$('#q-out').value});location.href='booking.html?'+u});
 var qz=$('#quiz');
 if(qz){var A={};

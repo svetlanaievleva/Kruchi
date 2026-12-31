@@ -1,0 +1,682 @@
+# Панель керування Pages CMS: які поля бачить клієнт. Назви (name) не змінювати.
+media:
+- name: photos
+  label: Фото
+  input: assets/photos
+  output: /assets/photos
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+  rename: random
+  maxsize: 3MB
+settings:
+  content:
+    merge: true
+  config: false
+  commit:
+    templates:
+      create: 'Панель: додано {path}'
+      update: 'Панель: змінено {path}'
+      delete: 'Панель: видалено {path}'
+      rename: 'Панель: перейменовано {oldPath}'
+content:
+- name: news
+  label: Новини
+  type: collection
+  path: _news
+  format: yaml-frontmatter
+  filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+  subfolders: false
+  view:
+    primary: title_uk
+    fields:
+    - title_uk
+    - date
+    - published
+    sort:
+    - date
+    - title_uk
+    search:
+    - title_uk
+    - text_uk
+    default:
+      sort: date
+      order: desc
+  fields:
+  - name: title_uk
+    label: Заголовок (українською)
+    type: string
+    required: true
+    options:
+      maxlength: 90
+  - name: text_uk
+    label: Текст (українською)
+    type: text
+    required: true
+  - name: date
+    label: Дата
+    type: date
+    required: true
+  - name: photo
+    label: Фото
+    type: image
+    description: Горизонтальне фото, JPG, PNG або WebP, до 3 МБ. Можна без фото.
+  - name: title_en
+    label: Заголовок (англійською)
+    type: string
+    description: Якщо залишити порожнім, новини не буде на англійській версії.
+    options:
+      maxlength: 90
+  - name: text_en
+    label: Текст (англійською)
+    type: text
+  - name: published
+    label: Показувати на сайті
+    type: boolean
+    default: true
+- name: rooms
+  label: Номери й ціни
+  type: file
+  path: _data/rooms.yml
+  format: yaml
+  fields:
+  - name: terrace
+    label: Тераса
+    type: object
+    collapsible:
+      collapsed: true
+      summary: 'Тераса: {price} ₴'
+    fields:
+    - name: price
+      label: Ціна за ніч, ₴
+      type: number
+      required: true
+      options:
+        min: 1
+        max: 1000000
+    - name: discount
+      label: Знижка, %
+      type: number
+      default: 0
+      options:
+        min: 0
+        max: 90
+      description: 0, якщо знижки немає. Інакше на сайті буде стара й нова ціна.
+    - name: units
+      label: Скільки таких номерів у готелі
+      type: number
+      required: true
+      options:
+        min: 0
+        max: 100
+      description: Від цього залежить, коли сайт покаже «зайнято».
+    - name: area
+      label: Площа, м²
+      type: number
+      required: true
+      options:
+        min: 1
+        max: 1000
+    - name: desc_uk
+      label: Опис на картці (українською)
+      type: text
+      required: true
+    - name: desc_en
+      label: Опис на картці (англійською)
+      type: text
+      required: true
+    - name: short_uk
+      label: Короткий підпис у галереї (українською)
+      type: string
+      required: true
+    - name: short_en
+      label: Короткий підпис у галереї (англійською)
+      type: string
+      required: true
+    - name: photo
+      label: Фото
+      type: image
+      required: true
+      description: Горизонтальне фото, JPG, PNG або WebP, до 3 МБ.
+    - name: alt_uk
+      label: Що видно на фото (українською)
+      type: string
+      required: true
+      description: Для незрячих гостей і пошуку Google.
+    - name: alt_en
+      label: Що видно на фото (англійською)
+      type: string
+      required: true
+      description: Для незрячих гостей і пошуку Google.
+  - name: glass
+    label: Скло
+    type: object
+    collapsible:
+      collapsed: true
+      summary: 'Скло: {price} ₴'
+    fields:
+    - name: price
+      label: Ціна за ніч, ₴
+      type: number
+      required: true
+      options:
+        min: 1
+        max: 1000000
+    - name: discount
+      label: Знижка, %
+      type: number
+      default: 0
+      options:
+        min: 0
+        max: 90
+      description: 0, якщо знижки немає. Інакше на сайті буде стара й нова ціна.
+    - name: units
+      label: Скільки таких номерів у готелі
+      type: number
+      required: true
+      options:
+        min: 0
+        max: 100
+      description: Від цього залежить, коли сайт покаже «зайнято».
+    - name: area
+      label: Площа, м²
+      type: number
+      required: true
+      options:
+        min: 1
+        max: 1000
+    - name: desc_uk
+      label: Опис на картці (українською)
+      type: text
+      required: true
+    - name: desc_en
+      label: Опис на картці (англійською)
+      type: text
+      required: true
+    - name: short_uk
+      label: Короткий підпис у галереї (українською)
+      type: string
+      required: true
+    - name: short_en
+      label: Короткий підпис у галереї (англійською)
+      type: string
+      required: true
+    - name: photo
+      label: Фото
+      type: image
+      required: true
+      description: Горизонтальне фото, JPG, PNG або WebP, до 3 МБ.
+    - name: alt_uk
+      label: Що видно на фото (українською)
+      type: string
+      required: true
+      description: Для незрячих гостей і пошуку Google.
+    - name: alt_en
+      label: Що видно на фото (англійською)
+      type: string
+      required: true
+      description: Для незрячих гостей і пошуку Google.
+  - name: fireplace
+    label: Камін
+    type: object
+    collapsible:
+      collapsed: true
+      summary: 'Камін: {price} ₴'
+    fields:
+    - name: price
+      label: Ціна за ніч, ₴
+      type: number
+      required: true
+      options:
+        min: 1
+        max: 1000000
+    - name: discount
+      label: Знижка, %
+      type: number
+      default: 0
+      options:
+        min: 0
+        max: 90
+      description: 0, якщо знижки немає. Інакше на сайті буде стара й нова ціна.
+    - name: units
+      label: Скільки таких номерів у готелі
+      type: number
+      required: true
+      options:
+        min: 0
+        max: 100
+      description: Від цього залежить, коли сайт покаже «зайнято».
+    - name: area
+      label: Площа, м²
+      type: number
+      required: true
+      options:
+        min: 1
+        max: 1000
+    - name: desc_uk
+      label: Опис на картці (українською)
+      type: text
+      required: true
+    - name: desc_en
+      label: Опис на картці (англійською)
+      type: text
+      required: true
+    - name: short_uk
+      label: Короткий підпис у галереї (українською)
+      type: string
+      required: true
+    - name: short_en
+      label: Короткий підпис у галереї (англійською)
+      type: string
+      required: true
+    - name: photo
+      label: Фото
+      type: image
+      required: true
+      description: Горизонтальне фото, JPG, PNG або WebP, до 3 МБ.
+    - name: alt_uk
+      label: Що видно на фото (українською)
+      type: string
+      required: true
+      description: Для незрячих гостей і пошуку Google.
+    - name: alt_en
+      label: Що видно на фото (англійською)
+      type: string
+      required: true
+      description: Для незрячих гостей і пошуку Google.
+- name: services
+  label: Сервіси
+  type: file
+  path: _data/services.yml
+  format: yaml
+  fields:
+  - name: tub
+    label: Гарячий чан
+    type: object
+    collapsible:
+      collapsed: true
+      summary: 'Гарячий чан: {price} ₴'
+    fields:
+    - name: price
+      label: Ціна, ₴ за сеанс
+      type: number
+      required: true
+      options:
+        min: 0
+        max: 1000000
+    - name: short_uk
+      label: Коротко, для головної (українською)
+      type: text
+      required: true
+    - name: short_en
+      label: Коротко, для головної (англійською)
+      type: text
+      required: true
+    - name: desc_uk
+      label: Опис на сторінці «Сервіси» (українською)
+      type: text
+      required: true
+    - name: desc_en
+      label: Опис на сторінці «Сервіси» (англійською)
+      type: text
+      required: true
+    - name: photo
+      label: Фото
+      type: image
+      required: true
+      description: Горизонтальне фото, JPG, PNG або WebP, до 3 МБ.
+    - name: alt_uk
+      label: Що видно на фото (українською)
+      type: string
+      required: true
+      description: Для незрячих гостей і пошуку Google.
+    - name: alt_en
+      label: Що видно на фото (англійською)
+      type: string
+      required: true
+      description: Для незрячих гостей і пошуку Google.
+  - name: breakfast
+    label: Сніданок у номер
+    type: object
+    collapsible:
+      collapsed: true
+      summary: 'Сніданок у номер: {price} ₴'
+    fields:
+    - name: price
+      label: Ціна, ₴ за гостя за ранок
+      type: number
+      required: true
+      options:
+        min: 0
+        max: 1000000
+    - name: short_uk
+      label: Коротко, для головної (українською)
+      type: text
+      required: true
+    - name: short_en
+      label: Коротко, для головної (англійською)
+      type: text
+      required: true
+    - name: desc_uk
+      label: Опис на сторінці «Сервіси» (українською)
+      type: text
+      required: true
+    - name: desc_en
+      label: Опис на сторінці «Сервіси» (англійською)
+      type: text
+      required: true
+    - name: photo
+      label: Фото
+      type: image
+      required: true
+      description: Горизонтальне фото, JPG, PNG або WebP, до 3 МБ.
+    - name: alt_uk
+      label: Що видно на фото (українською)
+      type: string
+      required: true
+      description: Для незрячих гостей і пошуку Google.
+    - name: alt_en
+      label: Що видно на фото (англійською)
+      type: string
+      required: true
+      description: Для незрячих гостей і пошуку Google.
+  - name: pet
+    label: З улюбленцем
+    type: object
+    collapsible:
+      collapsed: true
+      summary: 'З улюбленцем: {price} ₴'
+    fields:
+    - name: price
+      label: Ціна, ₴ за перебування
+      type: number
+      required: true
+      options:
+        min: 0
+        max: 1000000
+    - name: short_uk
+      label: Коротко, для головної (українською)
+      type: text
+      required: true
+    - name: short_en
+      label: Коротко, для головної (англійською)
+      type: text
+      required: true
+    - name: desc_uk
+      label: Опис на сторінці «Сервіси» (українською)
+      type: text
+      required: true
+    - name: desc_en
+      label: Опис на сторінці «Сервіси» (англійською)
+      type: text
+      required: true
+  - name: transfer
+    label: Трансфер
+    type: object
+    collapsible:
+      collapsed: true
+      summary: 'Трансфер: {price} ₴'
+    fields:
+    - name: price
+      label: Ціна, ₴ в один бік
+      type: number
+      required: true
+      options:
+        min: 0
+        max: 1000000
+    - name: short_uk
+      label: Коротко, для головної (українською)
+      type: text
+      required: true
+    - name: short_en
+      label: Коротко, для головної (англійською)
+      type: text
+      required: true
+    - name: desc_uk
+      label: Опис на сторінці «Сервіси» (українською)
+      type: text
+      required: true
+    - name: desc_en
+      label: Опис на сторінці «Сервіси» (англійською)
+      type: text
+      required: true
+- name: home
+  label: Головна сторінка
+  type: file
+  path: _data/home.yml
+  format: yaml
+  fields:
+  - name: hero_title_uk
+    label: Великий заголовок (українською)
+    type: string
+    required: true
+  - name: hero_title_en
+    label: Великий заголовок (англійською)
+    type: string
+    required: true
+  - name: hero_accent_uk
+    label: Кольорова частина заголовка (українською)
+    type: string
+    required: true
+  - name: hero_accent_en
+    label: Кольорова частина заголовка (англійською)
+    type: string
+    required: true
+  - name: hero_text_uk
+    label: Текст під заголовком (українською)
+    type: text
+    required: true
+  - name: hero_text_en
+    label: Текст під заголовком (англійською)
+    type: text
+    required: true
+  - name: hero
+    label: Головне фото
+    type: object
+    collapsible:
+      collapsed: true
+      summary: Головне фото
+    fields:
+    - name: photo
+      label: Фото
+      type: image
+      required: true
+      description: Горизонтальне фото, JPG, PNG або WebP, до 3 МБ.
+    - name: alt_uk
+      label: Що видно на фото (українською)
+      type: string
+      required: true
+      description: Для незрячих гостей і пошуку Google.
+    - name: alt_en
+      label: Що видно на фото (англійською)
+      type: string
+      required: true
+      description: Для незрячих гостей і пошуку Google.
+  - name: about_title_uk
+    label: 'Про готель: заголовок (українською)'
+    type: string
+    required: true
+  - name: about_title_en
+    label: 'Про готель: заголовок (англійською)'
+    type: string
+    required: true
+  - name: about_text1_uk
+    label: 'Про готель: перший абзац (українською)'
+    type: text
+    required: true
+  - name: about_text1_en
+    label: 'Про готель: перший абзац (англійською)'
+    type: text
+    required: true
+  - name: about_text2_uk
+    label: 'Про готель: другий абзац (українською)'
+    type: text
+    required: true
+  - name: about_text2_en
+    label: 'Про готель: другий абзац (англійською)'
+    type: text
+    required: true
+  - name: about
+    label: Фото «Про готель»
+    type: object
+    collapsible:
+      collapsed: true
+      summary: Фото «Про готель»
+    fields:
+    - name: photo
+      label: Фото
+      type: image
+      required: true
+      description: Горизонтальне фото, JPG, PNG або WebP, до 3 МБ.
+    - name: alt_uk
+      label: Що видно на фото (українською)
+      type: string
+      required: true
+      description: Для незрячих гостей і пошуку Google.
+    - name: alt_en
+      label: Що видно на фото (англійською)
+      type: string
+      required: true
+      description: Для незрячих гостей і пошуку Google.
+  - name: gallery_food
+    label: 'Галерея: сніданок'
+    type: object
+    collapsible:
+      collapsed: true
+      summary: 'Галерея: сніданок'
+    fields:
+    - name: photo
+      label: Фото
+      type: image
+      required: true
+      description: Горизонтальне фото, JPG, PNG або WebP, до 3 МБ.
+    - name: alt_uk
+      label: Що видно на фото (українською)
+      type: string
+      required: true
+      description: Для незрячих гостей і пошуку Google.
+    - name: alt_en
+      label: Що видно на фото (англійською)
+      type: string
+      required: true
+      description: Для незрячих гостей і пошуку Google.
+  - name: gallery_city
+    label: 'Галерея: Дніпро'
+    type: object
+    collapsible:
+      collapsed: true
+      summary: 'Галерея: Дніпро'
+    fields:
+    - name: photo
+      label: Фото
+      type: image
+      required: true
+      description: Горизонтальне фото, JPG, PNG або WebP, до 3 МБ.
+    - name: alt_uk
+      label: Що видно на фото (українською)
+      type: string
+      required: true
+      description: Для незрячих гостей і пошуку Google.
+    - name: alt_en
+      label: Що видно на фото (англійською)
+      type: string
+      required: true
+      description: Для незрячих гостей і пошуку Google.
+- name: faq
+  label: Часті запитання
+  type: file
+  path: _data/faq.yml
+  format: yaml
+  fields:
+  - name: items
+    label: Запитання
+    type: object
+    list:
+      min: 1
+      max: 20
+      collapsible:
+        collapsed: true
+        summary: '{index}. {q_uk}'
+    fields:
+    - name: q_uk
+      label: Запитання (українською)
+      type: string
+      required: true
+    - name: q_en
+      label: Запитання (англійською)
+      type: string
+      required: true
+    - name: a_uk
+      label: Відповідь (українською)
+      type: text
+      required: true
+    - name: a_en
+      label: Відповідь (англійською)
+      type: text
+      required: true
+- name: contacts
+  label: Контакти
+  type: file
+  path: _data/contacts.yml
+  format: yaml
+  fields:
+  - name: phone
+    label: Телефон
+    type: string
+    required: true
+    description: 'Без пробілів: +380 і 9 цифр.'
+    pattern:
+      regex: ^\+380[0-9]{9}$
+      message: Має бути +380 і 9 цифр без пробілів
+  - name: email
+    label: Пошта
+    type: string
+    required: true
+    pattern:
+      regex: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      message: Перевірте адресу пошти
+  - name: telegram
+    label: Telegram
+    type: string
+    description: 'Лише нік, без @. Порожньо: посилання зникне.'
+    pattern:
+      regex: ^[A-Za-z0-9_.]*$
+      message: Лише нік латиницею, без @ і без посилання
+  - name: instagram
+    label: Instagram
+    type: string
+    description: 'Лише нік, без @. Порожньо: посилання зникне.'
+    pattern:
+      regex: ^[A-Za-z0-9_.]*$
+      message: Лише нік латиницею, без @ і без посилання
+  - name: address_uk
+    label: Адреса (українською)
+    type: string
+    required: true
+  - name: address_en
+    label: Адреса (англійською)
+    type: string
+    required: true
+  - name: coords
+    label: Точка на карті
+    type: string
+    required: true
+    description: 'Google Карти: правою кнопкою на готель, потім натисніть на цифри. Вони скопіюються.'
+    pattern:
+      regex: ^-?[0-9]{1,2}\.[0-9]+, ?-?[0-9]{1,3}\.[0-9]+$
+      message: 'Приклад: 50.4352, 30.5586'
+- name: booking
+  label: Правила бронювання
+  type: file
+  path: _data/booking.yml
+  format: yaml
+  fields:
+  - name: max_nights
+    label: Найбільше ночей в одній заявці
+    type: number
+    required: true
+    options:
+      min: 1
+      max: 365

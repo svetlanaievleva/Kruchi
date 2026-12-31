@@ -1,0 +1,1 @@
+{%- assign rm = R[include.k] -%}{%- assign rp = include.p -%}{%- if rp < rm.price -%}<s class="old">{% include fmt.html n=rm.price %}</s> {% endif -%}<span>{% include fmt.html n=rp %}</span>

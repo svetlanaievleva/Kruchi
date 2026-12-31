@@ -1,0 +1,36 @@
+terrace:
+  price: 4800
+  discount: 0
+  units: 4
+  area: 38
+  desc_uk: Власна тераса для ранкової кави й ліжко king-size.
+  desc_en: Private terrace for morning coffee and a king-size bed.
+  short_uk: власна тераса
+  short_en: private terrace
+  photo: /assets/photos/room-terrace.webp
+  alt_uk: 'Номер Тераса: ліжко, тераса зі склом і вид на Лавру'
+  alt_en: 'Terrace room: a bed, a glass-railed terrace and a view of the Lavra'
+glass:
+  price: 6900
+  discount: 0
+  units: 3
+  area: 52
+  desc_uk: Кам'яна ванна біля панорамного вікна й власна кавова станція.
+  desc_en: Stone bath by the panoramic window and a private coffee station.
+  short_uk: ванна біля панорамного вікна
+  short_en: a bath by the panoramic window
+  photo: /assets/photos/room-glass.webp
+  alt_uk: 'Номер Скло: окрема ванна біля панорамного вікна з видом на Дніпро й Лавру'
+  alt_en: 'Glass room: a freestanding bath by a panoramic window with a view of the Dnipro and the Lavra'
+fireplace:
+  price: 9500
+  discount: 0
+  units: 2
+  area: 75
+  desc_uk: Вітальня з дров'яним каміном і великою терасою.
+  desc_en: Living room with a wood fireplace and a large terrace.
+  short_uk: до 4 гостей
+  short_en: up to 4 guests
+  photo: /assets/photos/room-fireplace.webp
+  alt_uk: 'Номер Камін: вітальня з каміном і видом на Лавру'
+  alt_en: 'Fireplace room: a living room with a fireplace and a view of the Lavra'
